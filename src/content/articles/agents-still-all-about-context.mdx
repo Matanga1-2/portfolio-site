@@ -1,0 +1,134 @@
+---
+title: Agents are still all about the context
+subtitle: Grokbot showed what good context feels like, but at a higher cost. So we rebuilt our team context layer, which made Claude feel good again and became our product brain.
+author: Matan Grady
+date: 2026-12-01
+lang: en
+tags:
+  - AI
+  - Product
+---
+
+## Here comes Grokbot
+
+I moved from Claude to Grokbot. I couldn't explain why, but the difference was something else. The user experience was superb, and I really felt like it gets me. It's able to fetch answers about my meetings, my tasks, and recall vague memories I have, and act like a true personal assistant.
+
+Here are just few examples that Grokbot answered much better than Claude:
+
+- “Do we have a skill for writing blog posts?”
+- “Can you remind me what the outcomes of a specific meeting were?”
+- On an employee of mine: “Can you remind me what I should have brought to him, or what the next action items are?”
+- “In the project of this feature, do you remember what the next milestone is?”
+- “I have this employee who is now finishing onboarding. What is the status, and what is still open?”
+
+And by better I mean faster, in my tone of voice, and feels like it improves over time (rather than each session doing the same mistakes).
+
+<Figure
+  src="/images/blog/agents-still-all-about-context/usage-chart.png"
+  alt="Chart showing usage moving from Claude to Grokbot and back, while total cost rose and then fell"
+  caption="Usage chart"
+/>
+
+## The two types of employees
+
+To explain why I made this shift (and then came back), let's take a look at two types of employees.
+
+Imagine you had a task, like defining which skills your team should use, including building slides, explaining about it, and enabling the team on it. Now let's imagine it's something you'd like to delegate to a team member. Let's see how a chef and a cook could tackle this request differently.
+
+### The chef with no recipes
+
+The chef gets what you're saying, makes some assumptions the chef doesn't share, and, within a few hours, brings a V1 of what you requested. You give the chef some steering, say it's not exactly what you meant, and the chef goes for another day or two. The chef sets the team meeting, requests permission to set the team meeting and show the materials, and sends you everything you built to review.
+
+On the one hand, it required minimal time from you, and you really delegated the task. On the other, it's kind of a black box. You don't really know how the chef did it or get evidence of the work, and if the chef were to leave tomorrow, you would have a hard time picking it up.
+
+### The cook with a recipe book
+
+The cook is much more cautious. The cook starts with a 30-minute brainstorm to make sure the cook gets all the answers needed to start the work. The cook then outlines how the work will be achieved and what it needs from you. For example, the cook isn't sure where to create the slides, so the cook sent you the link to the folder the cook thinks you should be in for your approval.
+
+The cook also wanted to talk with the team members, so the cook shares the list of those team members and the summary of before and after each talk. Eventually, within a few days, you arrive at the meetings, and you're as knowledgeable as the cook is. If the cook were sick, you could run this meeting yourself. However, you also spend a decent amount of time helping the cook do this task, to the point that you think it might not be worth delegating.
+
+## This is how I experienced the difference between Claude & Grokbot
+
+You might have guessed, but these weren't really employees, rather my AI tools. Claude was my daily usage for a decent amount of time, and together we've built shared context (what now some call "brain") or ways of working. But I knew that I can't really prompt it away and get a good result. I would help him curate the context, give the right tools, and so on. It got better over time, but it was because of me, and I knew what makes it better.
+
+When I started using Grokbot, I got asked why it's so good at it. I had many, many answers at first, like the UX, the fact you can name the agents, and that you can chat with them versus opening new sessions and prompting them. But as a good friend of mine noted, it's not any of that.
+
+It's the context.
+
+Grokbot manages its context. You don't really know how it works, but it gets you. You can ask a question, and it knows immediately what you're talking about and produces decent outputs.
+
+It's funny how with all this evolution, everything is still about Context Engineering (prompt → context → brain → knowledge factory)
+
+> The basis of every AI tool and use case I build, for myself or for my team, is solving the context problem
+
+## Managing an employee vs. managing sessions
+
+It's not that Claude can't answer. Grokbot answers faster, needs no instructions, and doesn't expose me to the things happening in between.
+
+Grokbot feels like talking to an employee. The answer might not be accurate, but you got a response. You ask an employee something, they work on the task and come back with an answer, even if it takes a few hours. Grokbot does the same, obviously in a few seconds or maybe a few minutes, but it doesn't show you everything in between.
+
+Claude is more like typing something and watching a computer process it: it calls tools, requests approvals and eventually spits out output that you must understand. You must be thoughtful of the context, the reasoning, the model and the effort level.
+
+## BUT - it doesn't end here
+
+What triggered this post is cost. These tools solve context, but they add cost: Grokbot routines, work that happens behind the scenes that I can't see, and a higher cost per request than Claude. The old advice was to optimize your context. The new advice is different: you have employees, so let them work and go one level above. You pay for it.
+
+When reflecting over the past year, I always tried to make the wider team better at using AI tools. Quickly, it became building our shared context layer. The shared context layer includes skills, static knowledge, dynamic knowledge, what we work on, and more.
+
+With the Aha! moment I had with Grokbot, scaling it to the team would mean to give everyone access to Grokbot, publish a team bot, spend less time curating its knowledge, and see higher cost as a team. Like other things, I still prefer to own our data, and in that sense, I prefer our knowledge to be tool-agnostic rather than locked to any specific vendor or AI agent.
+
+## So who would you choose?
+
+If we're going back to the employee, we'd like everyone to feel autonomy and make an impact, but we also want, together, to build. We want everyone to go rogue. We want to be able to work within agreed standards and move together to location and cover the gaps of one another. We work as a team rather than individuals.
+
+In that sense, Grokbot makes a lot of sense for me for individual use and to build my own personal brain because it's only me. But it comes with a cost that I don't think we should take for a team setup.
+
+The cost is:
+
+1. It's expensive - managing the context is not an easy thing to do. It could use MCP servers in a wasteful way, and because it's a black box, you don't really know how it works, whereas you can curate more how Claude works. Personally, I saw that for the same usage, I get 3x in cost from Grokbot.
+2. It's hidden - obviously, you can prompt it and teach it, but it's designed to be a black box that is optimized for this kind of self-building context and brain. As long as it stays hidden, you don't own it, and it's hard to be accountable for it. In other words, to make it work for the rest of your team, everyone must be hooked and adopted to the product.
+3. It becomes the source of truth - once you have this layer of a brain that builds itself, that is not in the tools you already used, you essentially created a new tool that becomes the source of truth. It's no longer a system prompt or a skill you can change. It's a whole new product. It's now added to your tech deck.
+
+## How I rebuilt our shared brain
+
+Owning the source of truth means you define where it sits, you define how it's used, and you can adjust it. You can say: my meetings are in Zoom, my calendar is in Google Calendar, and we manage our tasks in Jira.
+
+There were five components to build our shared brain as a team:
+
+<Figure
+  src="/images/blog/agents-still-all-about-context/shared-brain.png"
+  alt="Diagram showing Claude and other agents loading agent-specific instructions, which point to one shared brain made of the system prompt, plugin, knowledge base and live context lake"
+  caption="Any agent plugs into the same shared brain"
+/>
+
+- Agent specific instructions - that's the only part that needs to be done manually, and it's different per tool. The instructions essentially tell it to load the system ROM.
+- System prompt - a page in Notion that I manage, which holds a basic system prompt of how we act as a team, what our shared tone of voice is, and generally where to look for information.
+- Plugin - from the repository that holds all the skills we've built, 80+ of them, we identified the ones that are needed in daily use, converted them, and packaged them in a plugin. This plugin can then be installed in any tool we use like Claude. If anyone wants to contribute a new skill, it can ask for it in any given session, and it gets a prompt that it can run against the repo to add this skill.
+- Knowledge base - we consolidated our knowledge back into Notion, where it's harder to read, see, collaborate, comment on, and so on. Before, the context that was in the GitHub repo felt also a bit of a black box because you don't see it in your daily use. But now, any response comes back with a link to Notion to the evidence it used.
+- Live context lake - all of our short projects, tasks, initiatives, as well as our problem spaces, ownership, and more sit within Port. You connect the agent to Port, and it uses this context to help you with your tasks and queries as well.
+
+It's the harder path because it takes more time than sharing a Grokbot, but we already see the evidence in the field. The experience is better, or at least the same as Grokbot, costs less, and non-technical people feel they enjoy using it.
+
+For the shared things we work on, like meetings, projects, features, our problem spaces and requests from customers, we have one way of working. You don't need to build your own way, and you get the best one, because we have owners who build it.
+
+## Bonus: it becomes the product brain
+
+Without meaning for it to be one, we saw that we created a way of working that can also benefit other teams. On the one hand, they see how we work, so they can duplicate our setup and reuse some of our assets. On the other hand, we created social truth about a product that other teams can use.
+
+We now call it the product brain. The product brain is a curated set of knowledge from our team ones that we feel comfortable exposing to the rest of the company: sharing what a product is doing, who owns it, what we are solving, and so on. More on this, maybe in another post.
+
+## Next step: a knowledge factory
+
+Curating knowledge means that on every task you do, you keep thinking how the next one will do it better, and what context it needs. We don't need to rely on human memory anymore.
+
+It's not solved. Everything is moving quite fast, and it takes time to build the context and figure out how to expose it. You usually get more questions than answers. We need to think about each thing, where it belongs and how to build it, while still giving people the knowledge and relying on memory.
+
+Distribution is still hard too: there's always a certain prompt or instruction you need to give around the MCP, the virtual server or the plugins, and distributing it still requires effort.
+
+The next step is looking at how all these components can self-improve themselves, how can we optimize the skills and knowledge based on its usage, and a better understanding of the costs.
+
+## Manage the brain instead of renting one
+
+By managing the brain, we were able to decrease cost, stay accountable for the data, and curate context, which is the new job of a knowledge worker. It also creates a more personalized experience that is agnostic to whichever agent or tool you use.
+
+The AI agent and assistant era started with the words “context engineering”, and I think it's now coming back. I don't want an employee who asks questions all the time and needs my approval. But I do want to onboard him, teach him and enable him, so he can do it by himself. It will pay off in the long term, also financially. The chef with no recipes does things and proves it by himself, but on the day we'll expand the team or he'll leave - knowledge will be lost.
