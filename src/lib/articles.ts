@@ -7,6 +7,7 @@ export interface ArticleFrontmatter {
   author: string;
   date: string;
   lang: "en" | "he";
+  image?: string;
   tags: ContentTag[];
 }
 
