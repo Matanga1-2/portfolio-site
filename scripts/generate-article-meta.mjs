@@ -34,6 +34,14 @@ function setMeta(html, attr, key, value) {
   return re.test(html) ? html.replace(re, tag) : html.replace("</head>", `    ${tag}\n  </head>`);
 }
 
+// PNG width/height live in the IHDR chunk (bytes 16-23). Returns null for other formats.
+function pngSize(path) {
+  if (!existsSync(path)) return null;
+  const buf = readFileSync(path);
+  if (buf.length < 24 || buf.toString("ascii", 1, 4) !== "PNG") return null;
+  return { width: buf.readUInt32BE(16), height: buf.readUInt32BE(20) };
+}
+
 const template = readFileSync(join(DIST, "index.html"), "utf8");
 const files = readdirSync(ARTICLES).filter((f) => f.endsWith(".mdx"));
 
@@ -61,6 +69,14 @@ for (const file of files) {
   html = setMeta(html, "property", "og:url", url);
   html = setMeta(html, "property", "og:image", imageUrl);
   html = setMeta(html, "property", "og:image:alt", fm.title);
+  const size = pngSize(join(DIST, imagePath));
+  if (size) {
+    html = setMeta(html, "property", "og:image:width", String(size.width));
+    html = setMeta(html, "property", "og:image:height", String(size.height));
+  } else {
+    // Unknown size: drop the homepage values rather than advertise wrong ones.
+    html = html.replace(/\s*<meta\s+property="og:image:(width|height)"[^>]*>/g, "");
+  }
   html = setMeta(html, "name", "twitter:title", fm.title);
   html = setMeta(html, "name", "twitter:description", description);
   html = setMeta(html, "name", "twitter:image", imageUrl);
